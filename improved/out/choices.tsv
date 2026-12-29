@@ -1,0 +1,8 @@
+choice	option_taken	place_in_paper	effect
+model	probit with intercept, Pr(AI) = Phi(a + b*dw); value = a/b	Section 3.4, equation (1), pages 5 and 6 (equation prints Phi(dw); the 0.5 threshold needs an intercept)	defines the number
+inputs	observed share choosing the AI offer at each of the 11 offers, read off Figure 1a by code	Figure 1a, page 6; offers in Section 3.2, page 4	inputs read off a figure
+cell sizes	equal: 196/11 per AI-primary cell, 183/11 per human-primary cell	Section 3.2 (offer drawn at random from the set, read as uniform); Section 4, page 6 (196 and 183)	not printed; likely source of the miss
+hidden cell	AI-primary at dw=+1.5 hidden under the orange square at 1.0; set to 1.0 (a blue fragment shows at the square's top edge)	Figure 1a	dropping it moves the value from 0.869 to 0.935 (diagnostic A)
+sample	both writing tasks pooled; attention-check failures already out of the plotted shares	Figure 1a ("All data"); Section 3.3 and Section 4 (379 passed)	as the figure
+figure reading	grid lines for the axes; one clean marker of each series as template; best vertical position by color match, white penalized	Figure 1a	about 0.002 in a share per pixel
+participant-level path	keep rows passing both attention checks; one fit per treatment; outcome = chose the AI mode; dw = offer - 3	Sections 3.2 to 3.4	runs on made-up files only, never on the authors' data

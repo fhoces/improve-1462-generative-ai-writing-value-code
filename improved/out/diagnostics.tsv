@@ -1,0 +1,3 @@
+diagnostic	series	variant	value_dollars
+A	ai_primary	drop hidden cells (1)	0.9353
+A	human_primary	drop hidden cells (0)	0.1280

@@ -1,0 +1,3 @@
+source	series	intercept_a	slope_b	value_dollars	share_of_3_dollars_pct	cells_or_rows
+figure1a	ai_primary	0.49031	0.56421	0.8690	28.97	11
+figure1a	human_primary	0.14327	1.11880	0.1281	4.27	11
