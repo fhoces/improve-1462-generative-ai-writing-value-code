@@ -5,14 +5,14 @@
 | Study | The Value, Benefits, and Concerns of Generative AI-Powered Assistance in Writing |
 | Authors | Zhuoyan Li, Chen Liang, Jing Peng and Ming Yin, 2024 |
 | Version used | arXiv version 1 (2024), the authors' edition of the CHI 2024 paper: https://arxiv.org/abs/2403.12004v1 |
-| Census score before | 3 of 7: method described with no materials; no participant data or code are posted and the paper has no availability statement |
-| Census score after | 4 of 7: our code from participant records to the value of the AI help, written from the paper and tested on made-up files, since the records are private; mark "our code, never run on the authors' data" |
+| Census score before | 2 of 6: method described with no materials; no participant data or code are posted and the paper has no availability statement |
+| Census score after | 3 of 6: our code from participant records to the value of the AI help, written from the paper and tested on made-up files, since the records are private; mark "our code, never run on the authors' data" |
 | Date | 28 December 2026 |
 | Done by | Claude Opus 5.5, under the census project's improvement protocol |
 | Cost | 3.83 dollars at API list prices: 2.27 for the searches, the code and its checks and 1.56 for the second check and this repository |
 
 ## 1. Summary
-The authors posted no participant data and no code. This repository adds code that goes from participant records, laid out as the paper describes them, to the probit of equation (1) and the value of the AI help; it was tested on made-up files only, so the study moves to level 4. As a step check, the same probit was fitted again on the shares the authors drew in Figure 1a: it gives 0.869 dollars for content-generation help against the printed 0.85, a miss by the census rule, and this check carries no level.
+The authors posted no participant data and no code. This repository adds code that goes from participant records, laid out as the paper describes them, to the probit of equation (1) and the value of the AI help; it was tested on made-up files only, so the study moves to level 3. As a step check, the same probit was fitted again on the shares the authors drew in Figure 1a: it gives 0.869 dollars for content-generation help against the printed 0.85, a miss by the census rule, and this check carries no level.
 
 ## 2. What the authors published
 The paper (arXiv version 1 and the CHI 2024 proceedings). No data, code or availability statement. Places searched on 28 December 2026: GitHub repository search by title and by topic (no result), DataCite (no candidate), the arXiv listing (version 1 only, no links to materials), Zenodo by title (one unrelated record), the last author's home page (a link to the paper only), Semantic Scholar (refused the request). The publisher's page was checked in a browser on 18 December 2026 and lists only a video of the talk. OSF was not reached from the census project's network. Harvard Dataverse was down.
@@ -30,7 +30,7 @@ The refit on the figure (`code/probit.py`). The same probit, fitted as a binomia
 - Step check of the figure reading: the fitted curves against the curves the authors drew in Figure 1a, near both ends of the axis. Differences 0.001 to 0.013 in probability, all within 0.02.
 - A run from a clean copy gives the same files.
 - A second check by a new agent, who wrote a separate probit from the paper before reading this code: on both made-up files it gives the same values (1.0163 and 0.2563 at the paper's size; 0.8144 and 0.1540 on the large file) and the same 0.869 on the read shares. Four errors planted in the code itself were caught: a filter on the first attention check only, a leftover filter on one writing task, dropping participants with a blank age or gender, and a fixed payment of 2.75 dollars in place of 3. The second and third leave the value within tolerance, because the made-up files draw the task and the blanks at random; only the count of 196 and 183 participants catches them.
-- The level is 4. A reading that counts the refit on Figure 1a as the chain to the main number would give level 5 (it runs and misses); the census rule for a model fitted again from printed or drawn summaries gives 4.
+- The level is 3. A reading that counts the refit on Figure 1a as the chain to the main number would give level 4 (it runs and misses); the census rule for a model fitted again from printed or drawn summaries gives 4.
 
 ## 5. What it does not do
 It does not use the authors' records, which are private. In the refit on the figure, the cell sizes are not printed, so equal sizes are assumed; the authors fitted on individual records, which weights each offer by its real number of participants. That is a likely reason for the miss of the step check; error in reading the markers is another. The hourly-wage numbers (1.71 dollars an hour), the regressions on perceptions and performance, and Figures 1b and 1c are not rebuilt. The participant-level path never ran on real data.
